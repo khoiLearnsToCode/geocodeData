@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dalat Routes Viewer</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" />
     <style>
         * {
             margin: 0;
@@ -173,14 +174,14 @@
     </div>
     
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+    <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+    <script src="{{ url_for('static', filename='js/base_map.js') }}"></script>
     <script>
         // Initialize map centered on Dalat
-        const map = L.map('map').setView([11.9404, 108.4583], 13);
+        const map = L.map('map', { maxZoom: 19 }).setView([11.9404, 108.4583], 13);
         
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '© OpenStreetMap contributors',
-            maxZoom: 19
-        }).addTo(map);
+        JournifyMap.createStreetLayer().addTo(map);
         
         let routeLayer = null;
         let originMarker = null;
