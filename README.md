@@ -15,7 +15,7 @@ Copy every file below into the `firstsite/` folder of CS252-Dalat, next to `mana
 | `dalat_accommodations.db` | Accommodations and their coordinates | Yes |
 | `dalat_distances.db` | Driving distance between places, in km | Yes |
 | `dalat_distance_matrix_named.csv` | Eatery and POI distances as a table | Yes |
-| `dalat_routes.db` | Driving route lines drawn on the map (about 276 MB) | **No**, too large for GitHub |
+| `dalat_routes.db` | Driving route lines drawn on the map (about 276 MB) | **No**, [download it](#getting-dalat_routesdb) |
 
 If both repos are cloned side by side, run this from the `geocodeData` folder in PowerShell:
 
@@ -45,7 +45,18 @@ python manage.py load_data
 
 ## Getting `dalat_routes.db`
 
-Git ignores this file, so a fresh clone does not have it. Ask a team member for a copy, or rebuild it as described below. A complete file has 253,374 routes.
+Git ignores this file, so a fresh clone does not have it. Download it, or rebuild it as described below. A complete file has 253,374 routes.
+
+### Download it
+
+1. Download [dalat_routes.tar.xz](https://drive.google.com/file/d/1PK7pPDdVaQmjYaTH5DDvoWfGakhLgsL5/view?usp=drivesdk) (5.7 MB) from Google Drive into `CS252-Dalat/firstsite/`.
+2. Open a terminal in that folder and unpack it:
+
+   ```powershell
+   tar -xf dalat_routes.tar.xz
+   ```
+
+To use the route viewer below, copy the unpacked `dalat_routes.db` into this folder as well.
 
 The web app still runs without it: the itinerary map then requests routes from the public OSRM server.
 
